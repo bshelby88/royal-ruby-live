@@ -19,10 +19,15 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 8080);
 const API_HOST = process.env.API_HOST || 'royal-ruby-x402.fly.dev';
+const [API_HOSTNAME, API_PORT] = API_HOST.split(':');
 const API_TIMEOUT_MS = Number(process.env.API_TIMEOUT_MS || 60000);
 const CANONICAL_PAY_TO = '0x9b8a27e03ceba490953cda8ab1291c0e13baf72f';
 
 const PROXY_PREFIXES = ['/api/', '/machine-buyer/'];
+// Free discovery documents advertised in .well-known/x402.json that are served by
+// the API host, not by this static site. Without the proxy they 404 on the front door
+// while the manifest says they exist (Q-20261226200051).
+const PROXY_EXACT = new Set(['/openapi.json', '/.well-known/agent-card.json']);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -68,7 +73,7 @@ function proxy(req, res) {
   delete headers['accept-encoding'];
 
   const upstream = httpsRequest(
-    { host: API_HOST, path: req.url, method: req.method, headers, timeout: API_TIMEOUT_MS },
+    { host: API_HOSTNAME, port: API_PORT || 443, path: req.url, method: req.method, headers, timeout: API_TIMEOUT_MS },
     (up) => {
       const out = { ...up.headers };
       delete out.connection;
@@ -145,7 +150,7 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (PROXY_PREFIXES.some((p) => pathname.startsWith(p))) return proxy(req, res);
+  if (PROXY_PREFIXES.some((p) => pathname.startsWith(p)) || PROXY_EXACT.has(pathname)) return proxy(req, res);
 
   if (pathname === '/health' || pathname === '/healthz') {
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', ...SECURITY_HEADERS });
