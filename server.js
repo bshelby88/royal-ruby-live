@@ -147,6 +147,20 @@ createServer(async (req, res) => {
 
   if (PROXY_PREFIXES.some((p) => pathname.startsWith(p))) return proxy(req, res);
 
+  if (pathname === '/health' || pathname === '/healthz') {
+    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', ...SECURITY_HEADERS });
+    res.end(
+      JSON.stringify({
+        status: 'ok',
+        service: 'royal-ruby-live',
+        api_host: API_HOST,
+        payTo: CANONICAL_PAY_TO,
+        manifest: '/.well-known/x402.json',
+      })
+    );
+    return;
+  }
+
   if (pathname === '/' && String(req.headers.accept || '').includes('application/json')) return jsonIndex(res);
 
   if (pathname.startsWith('/.env') || pathname.startsWith('/.git') || pathname.startsWith('/.github')) {
