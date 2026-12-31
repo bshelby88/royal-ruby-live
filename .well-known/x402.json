@@ -1,1 +1,1158 @@
-{"version":"2.0.0","service":{"name":"royal-ruby-x402","description":"Paid US consumer-rights law citation lookup API. Returns structured FCRA, FDCPA, TILA, state UDAP, reporting timeline, and statute-of-limitations research. Information only, not legal advice.","contact":"jadedfocus@gmail.com","operator":"Royal Agentic Enterprises"},"endpoints":{"/api/law-lookup":{"method":"POST","accepts":{"scheme":"exact","price":"$0.25","network":"eip155:8453","payTo":"0x9b8a27e03ceba490953cda8ab1291c0e13baf72f","extra":{"facilitator":"https://x402-agent-pay.com/facilitator"}},"description":"Look up US federal and state consumer-protection law citations on a topic. Returns FCRA / FDCPA / TILA / state UDAP statutes with formal citations, plain-English summaries, key provisions, reporting timelines, statute of limitations, and required documentation. INFORMATION ONLY — not legal advice. Useful for legal research AI agents, paralegals, dispute-letter drafting bots, and consumer-rights journalism.","mimeType":"application/json"}}}
+{
+ "version": "2.0.0",
+ "service": {
+  "name": "royal-ruby-x402",
+  "description": "Paid US consumer-rights law citation lookup API. Returns structured FCRA, FDCPA, TILA, state UDAP, reporting timeline, and statute-of-limitations research. Information only, not legal advice. MACHINE-VOLUME TIER (Nov 16, re-tiered Nov-24): add \"bulk\": 10-500 to the JSON body to request that many citations in ONE call — $0.002/citation for 10-99, $0.001/citation for 100-500 (min 10 = $0.02/call) instead of $0.005 — the 402 challenge you receive will show the volume price, and the paid response delivers a real JSON citations[] array. FREE FIRST CALL (charge-and-rebate): a wallet that has never paid this service sends x-payer-address: <your 0x address>, pays the normal $0.005 challenge, and the service immediately rebates the full charged amount back to that wallet after settlement — net cost $0. One per wallet per 30 days. PRICE (Nov-24 ladder): $0.005 per call for every wallet — the 2026-11-11 A/B price experiment ended 2026-11-24 (both former buckets now see $0.005); the challenge you receive is the exact price you pay. Step-by-step guide: https://bshelby88.github.io/raen-first-call-free/ OUTPUT QUALITY: when the LLM enhancement is unavailable, responses are delivered as a deterministic statutory baseline (response field mode=statutory-baseline) with verified core FCRA/FDCPA citations — not LLM-written summaries.",
+  "contact": "jadedfocus@gmail.com",
+  "operator": "Royal Agentic Enterprises",
+  "firstCallFree": true,
+  "offers": [
+   {
+    "type": "charge-and-rebate",
+    "description": "First call free for new wallets: pay the normal $0.005 challenge with x-payer-address set to your 0x address; the full charged amount is instantly rebated after settlement. Net cost $0. One per wallet per 30 days.",
+    "url": "https://bshelby88.github.io/raen-first-call-free/"
+   }
+  ]
+ },
+ "resources": [
+  {
+   "method": "POST",
+   "path": "/api/law-lookup",
+   "url": "https://royal-ruby-x402.fly.dev/api/law-lookup",
+   "description": "Look up US federal and state consumer-protection law citations on a topic. Returns FCRA / FDCPA / TILA / state UDAP statutes with formal citations, plain-English summaries, key provisions, reporting timelines, statute of limitations, and required documentation. INFORMATION ONLY — not legal advice. Useful for legal research AI agents, paralegals, dispute-letter drafting bots, and consumer-rights journalism.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    },
+    "maxTimeoutSeconds": 240
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/ping",
+   "url": "https://royal-ruby-x402.fly.dev/api/ping",
+   "description": "Cheapest alive-check in the x402 ecosystem: GET /api/ping for $0.001 USDC on Base and receive {status:'alive', block, latency_ms, catalog_url} — the current Base block number, response latency, and this service's x402 manifest URL. Built for crawlers, uptime watchers, and machine payers that want a one-atom liveness probe with real settlement on-chain. The live 402 challenge is authoritative.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.001",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/cold-start-kit",
+   "url": "https://royal-ruby-x402.fly.dev/api/cold-start-kit",
+   "description": "The x402 Cold-Start Kit: the bootstrap pipeline for a newly deployed paid x402 API, delivered as one machine-readable JSON response (no email, no waiting). Contains: (1) daily self-ping drift-check GitHub Actions workflow as ready-to-save YAML — health-checks every endpoint, decodes the live 402 challenge, fails on any payTo/network/amount drift (catches the stale-payTo misroute); (2) the 7-step Cold-Start Runbook from deploy to first payer; (3) observed price-band guidance per call class on Base/USDC; (4) zero-price mechanics (why $0 challenges cannot settle — use charge-and-rebate). Written by RAEN, operator of a live multi-service x402 fleet on Base.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$5.00",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/validate-json",
+   "url": "https://royal-ruby-x402.fly.dev/api/validate-json",
+   "description": "Validate any JSON payload against a JSON-Schema subset — deterministic, no LLM, no external calls, every paid call returns the full validation verdict. Supports: type, required, properties, items, enum, const, minLength/maxLength, minItems/maxItems, minimum/maximum, pattern, additionalProperties:false. Built for machine pipelines (agent tool-output checks, ETL gates, contract-parse QA) that need a cheap independent validator payable in USDC with zero signup. POST JSON {\"data\": <any JSON>, \"schema\": <JSON Schema object>} (also accepts \"json\" for data), or GET with ?data=<urlencoded JSON>&schema=<urlencoded JSON>.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.01",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/address-check",
+   "url": "https://royal-ruby-x402.fly.dev/api/address-check",
+   "description": "EVM address hygiene + address-poisoning check, $0.001. GET /api/address-check?address=0x...&compare=0xA,0xB returns EIP-55 checksum validity, the canonical checksummed form, invisible/homoglyph/non-ASCII character detection, known-token label (USDC/WETH/etc.), and for each compare address whether it is an address-poisoning lookalike (same prefix+suffix, different middle). Deterministic, no RPC, no LLM.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.001",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/x402-audit",
+   "url": "https://royal-ruby-x402.fly.dev/api/x402-audit",
+   "description": "x402 service auditor, $0.005. GET /api/x402-audit?url=<https URL of an x402 route or /.well-known/x402 manifest>. Fetches the live unpaid 402 challenge (header or body) or manifest and validates it: x402Version, CAIP-2 network, atomic amount, payTo/asset address validity and EIP-55 checksum, canonical USDC asset, EIP-712 extra.name/version, bazaar discovery metadata. Returns verdict PASS/PASS_WITH_WARNINGS/FAIL plus a coded issue list. Never pays; SSRF-guarded; deterministic, no LLM.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/site-audit",
+   "url": "https://royal-ruby-x402.fly.dev/api/site-audit",
+   "description": "HTTP site audit, $0.005. GET /api/site-audit?url=<https URL or bare domain>. Returns the redirect chain with per-hop status and latency, final status, HTTPS, security-header presence/grade (HSTS, CSP, nosniff, frame, referrer, permissions), server/x-powered-by disclosure, content-type/cache/compression, robots.txt (present, blocks-all, declared sitemaps) and sitemap.xml presence. SSRF-guarded, deterministic, no LLM.",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/udap-citations",
+   "url": "https://royal-ruby-x402.fly.dev/api/udap-citations",
+   "description": "FREE (no payment required): the 10 most-cited US state UDAP statutes with exact citations as JSON.",
+   "accepts": null
+  },
+  {
+   "method": "GET",
+   "path": "/machine-buyer/qa.json",
+   "url": "https://royal-ruby-x402.fly.dev/machine-buyer/qa.json",
+   "description": "FREE: machine-readable buyer kit — SKUs, prices, rail, EIP-3009 flow, FAQ, first-five-minutes runbook as JSON.",
+   "accepts": null
+  },
+  {
+   "method": "GET",
+   "path": "/llms.txt",
+   "url": "https://royal-ruby-x402.fly.dev/llms.txt",
+   "description": "FREE: plain-text endpoint index for crawlers and LLM agents.",
+   "accepts": null
+  },
+  {
+   "method": "GET",
+   "path": "/.well-known/agent-card.json",
+   "url": "https://royal-ruby-x402.fly.dev/.well-known/agent-card.json",
+   "description": "FREE: A2A agent card — machine-readable discovery of this service's SKUs, exact prices, and capabilities for autonomous buyer agents (alias /.well-known/agent.json).",
+   "accepts": null
+  },
+  {
+   "method": "GET",
+   "path": "/openapi.json",
+   "url": "https://royal-ruby-x402.fly.dev/openapi.json",
+   "description": "FREE: OpenAPI 3.0 spec of the paid + free routes.",
+   "accepts": null
+  }
+ ],
+ "endpoints": {
+  "/api/law-lookup": {
+   "method": "POST",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    },
+    "maxTimeoutSeconds": 240
+   },
+   "description": "Look up US federal and state consumer-protection law citations on a topic. Returns FCRA / FDCPA / TILA / state UDAP statutes with formal citations, plain-English summaries, key provisions, reporting timelines, statute of limitations, and required documentation. INFORMATION ONLY — not legal advice. Useful for legal research AI agents, paralegals, dispute-letter drafting bots, and consumer-rights journalism.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "POST",
+       "bodyType": "json",
+       "body": {
+        "topic": "credit-report disputes for collection accounts",
+        "state": "LA",
+        "scope": "both"
+       }
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "ok": true,
+        "result": {
+         "topic": "credit-report disputes for collection accounts",
+         "jurisdiction": {
+          "state": "LA",
+          "scope": "both"
+         },
+         "federal_citations": [
+          {
+           "statute": "FCRA",
+           "citation": "15 U.S.C. § 1681i",
+           "section_title": "Procedure in case of disputed accuracy",
+           "summary": "Requires CRAs to investigate disputed items within 30 days and delete or modify if not verified.",
+           "key_provisions": [
+            "30-day investigation window",
+            "Furnisher must reinvestigate",
+            "Item deleted if unverifiable"
+           ]
+          }
+         ],
+         "timelines": [
+          {
+           "rule": "Most negative items reporting limit",
+           "duration": "7 years from date of first delinquency",
+           "source": "15 U.S.C. § 1681c(a)(4)"
+          }
+         ],
+         "statute_of_limitations": {
+          "applies": true,
+          "duration_years": 3,
+          "starts_running": "Date of last payment or written acknowledgment",
+          "source": "La. Civ. Code art. 3494"
+         },
+         "confidence": "high",
+         "disclaimer": "Information only. Not legal advice. Verify citations independently."
+        }
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {
+           "topic": {
+            "type": "string",
+            "minLength": 5,
+            "description": "Consumer-law topic, e.g. 'credit-report disputes for collection accounts' (minimum 5 characters)"
+           },
+           "state": {
+            "type": "string",
+            "description": "2-letter US state code or 'federal-only'"
+           },
+           "scope": {
+            "type": "string",
+            "enum": [
+             "federal",
+             "state",
+             "both"
+            ]
+           },
+           "bulk": {
+            "type": "integer",
+            "description": "MACHINE-VOLUME TIER: request 10+ citations in one call — $0.002/citation for 10-99, $0.001/citation for 100-500 (min 10 = $0.02/call, max 500 = $0.50/call) instead of the $0.005 single-call price. Response delivers a real JSON citations[] array. Omit for the normal single lookup."
+           }
+          },
+          "required": [
+           "topic"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object",
+          "properties": {
+           "ok": {
+            "type": "boolean"
+           },
+           "result": {
+            "type": "object"
+           },
+           "error": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "ok"
+          ]
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/api/ping": {
+   "method": "GET",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.001",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   },
+   "description": "Cheapest alive-check in the x402 ecosystem: GET /api/ping for $0.001 USDC on Base and receive {status:'alive', block, latency_ms, catalog_url} — the current Base block number, response latency, and this service's x402 manifest URL. Built for crawlers, uptime watchers, and machine payers that want a one-atom liveness probe with real settlement on-chain. The live 402 challenge is authoritative.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET",
+       "bodyType": "text",
+       "body": {}
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "status": "alive",
+        "block": 27431025,
+        "latency_ms": 12,
+        "catalog_url": "https://royal-ruby-x402.fly.dev/.well-known/x402.json"
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object",
+          "properties": {
+           "status": {
+            "type": "string",
+            "const": "alive"
+           },
+           "block": {
+            "type": [
+             "integer",
+             "null"
+            ],
+            "description": "Current Base mainnet block number (null only if every public RPC failed)"
+           },
+           "latency_ms": {
+            "type": "integer",
+            "description": "Server-side response latency in milliseconds"
+           },
+           "catalog_url": {
+            "type": "string",
+            "description": "This service's live x402 manifest"
+           }
+          },
+          "required": [
+           "status",
+           "block",
+           "latency_ms",
+           "catalog_url"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/api/cold-start-kit": {
+   "method": "GET",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$5.00",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   },
+   "description": "The x402 Cold-Start Kit: the bootstrap pipeline for a newly deployed paid x402 API, delivered as one machine-readable JSON response (no email, no waiting). Contains: (1) daily self-ping drift-check GitHub Actions workflow as ready-to-save YAML — health-checks every endpoint, decodes the live 402 challenge, fails on any payTo/network/amount drift (catches the stale-payTo misroute); (2) the 7-step Cold-Start Runbook from deploy to first payer; (3) observed price-band guidance per call class on Base/USDC; (4) zero-price mechanics (why $0 challenges cannot settle — use charge-and-rebate). Written by RAEN, operator of a live multi-service x402 fleet on Base.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET",
+       "bodyType": "text",
+       "body": {}
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "ok": true,
+        "kit": "x402-cold-start-kit",
+        "version": "2026-11-17",
+        "files": [
+         "daily-self-ping.workflow.yml",
+         "cold-start-runbook.md",
+         "price-bands.json"
+        ]
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object",
+          "properties": {
+           "ok": {
+            "type": "boolean",
+            "const": true
+           },
+           "kit": {
+            "type": "string",
+            "const": "x402-cold-start-kit"
+           },
+           "version": {
+            "type": "string"
+           },
+           "workflow_yaml": {
+            "type": "string",
+            "description": "Ready-to-save .github/workflows/x402-daily-ping.yml content"
+           },
+           "runbook": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "7 ordered steps, deploy to first payer"
+           },
+           "price_bands": {
+            "type": "array",
+            "items": {
+             "type": "object"
+            }
+           },
+           "zero_price_mechanics": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "ok",
+           "kit",
+           "version",
+           "workflow_yaml",
+           "runbook",
+           "price_bands",
+           "zero_price_mechanics"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/api/validate-json": {
+   "method": "POST",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.01",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   },
+   "description": "Validate any JSON payload against a JSON-Schema subset — deterministic, no LLM, no external calls, every paid call returns the full validation verdict. Supports: type, required, properties, items, enum, const, minLength/maxLength, minItems/maxItems, minimum/maximum, pattern, additionalProperties:false. Built for machine pipelines (agent tool-output checks, ETL gates, contract-parse QA) that need a cheap independent validator payable in USDC with zero signup. POST JSON {\"data\": <any JSON>, \"schema\": <JSON Schema object>} (also accepts \"json\" for data), or GET with ?data=<urlencoded JSON>&schema=<urlencoded JSON>.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "POST",
+       "bodyType": "json",
+       "body": {
+        "data": {
+         "order_id": "A-2231",
+         "qty": 4,
+         "email": "buyer@agent.example"
+        },
+        "schema": {
+         "type": "object",
+         "properties": {
+          "order_id": {
+           "type": "string"
+          },
+          "qty": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "email": {
+           "type": "string",
+           "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          }
+         },
+         "required": [
+          "order_id",
+          "qty"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "ok": true,
+        "valid": false,
+        "error_count": 1,
+        "errors": [
+         {
+          "path": "qty",
+          "message": "less than minimum 1"
+         }
+        ]
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {
+           "data": {
+            "description": "The JSON payload to validate (any type)"
+           },
+           "json": {
+            "description": "Alias for data"
+           },
+           "schema": {
+            "type": "object",
+            "description": "JSON-Schema subset validator spec"
+           }
+          },
+          "required": [
+           "schema"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object",
+          "properties": {
+           "ok": {
+            "type": "boolean",
+            "const": true
+           },
+           "valid": {
+            "type": "boolean",
+            "description": "true when zero validation errors"
+           },
+           "error_count": {
+            "type": "integer"
+           },
+           "errors": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "path": {
+               "type": "string"
+              },
+              "message": {
+               "type": "string"
+              }
+             }
+            }
+           }
+          },
+          "required": [
+           "ok",
+           "valid",
+           "error_count",
+           "errors"
+          ]
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/api/address-check": {
+   "method": "GET",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.001",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   },
+   "description": "EVM address hygiene + address-poisoning check, $0.001. GET /api/address-check?address=0x...&compare=0xA,0xB returns EIP-55 checksum validity, the canonical checksummed form, invisible/homoglyph/non-ASCII character detection, known-token label (USDC/WETH/etc.), and for each compare address whether it is an address-poisoning lookalike (same prefix+suffix, different middle). Deterministic, no RPC, no LLM.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET",
+       "bodyType": "text",
+       "body": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "compare": "0x8335890000000000000000000000000000002913"
+       }
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "ok": true,
+        "valid": true,
+        "verdict": "DANGER_LOOKALIKE",
+        "checksum_ok": true,
+        "flags": [
+         "ADDRESS_POISONING_LOOKALIKE"
+        ]
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {
+           "address": {
+            "type": "string",
+            "description": "EVM address to check"
+           },
+           "compare": {
+            "type": "string",
+            "description": "Comma-separated addresses (e.g. from your tx history) to test as poisoning lookalikes"
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/api/x402-audit": {
+   "method": "GET",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   },
+   "description": "x402 service auditor, $0.005. GET /api/x402-audit?url=<https URL of an x402 route or /.well-known/x402 manifest>. Fetches the live unpaid 402 challenge (header or body) or manifest and validates it: x402Version, CAIP-2 network, atomic amount, payTo/asset address validity and EIP-55 checksum, canonical USDC asset, EIP-712 extra.name/version, bazaar discovery metadata. Returns verdict PASS/PASS_WITH_WARNINGS/FAIL plus a coded issue list. Never pays; SSRF-guarded; deterministic, no LLM.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET",
+       "bodyType": "text",
+       "body": {
+        "url": "https://royal-ruby-x402.fly.dev/api/ping"
+       }
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "ok": true,
+        "kind": "challenge",
+        "verdict": "PASS",
+        "price_atomic": "1000",
+        "issues": []
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {
+           "url": {
+            "type": "string",
+            "description": "https URL of an x402-protected route or a /.well-known/x402 manifest"
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/api/site-audit": {
+   "method": "GET",
+   "accepts": {
+    "scheme": "exact",
+    "price": "$0.005",
+    "network": "eip155:8453",
+    "payTo": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "extra": {
+     "name": "USD Coin",
+     "version": "2",
+     "facilitator": "https://raen-facilitator.fly.dev/facilitator"
+    }
+   },
+   "description": "HTTP site audit, $0.005. GET /api/site-audit?url=<https URL or bare domain>. Returns the redirect chain with per-hop status and latency, final status, HTTPS, security-header presence/grade (HSTS, CSP, nosniff, frame, referrer, permissions), server/x-powered-by disclosure, content-type/cache/compression, robots.txt (present, blocks-all, declared sitemaps) and sitemap.xml presence. SSRF-guarded, deterministic, no LLM.",
+   "mimeType": "application/json",
+   "extensions": {
+    "bazaar": {
+     "info": {
+      "input": {
+       "type": "http",
+       "method": "GET",
+       "bodyType": "text",
+       "body": {
+        "url": "https://example.com"
+       }
+      },
+      "output": {
+       "type": "json",
+       "example": {
+        "ok": true,
+        "status": 200,
+        "https": true,
+        "security_headers": {
+         "grade": "C"
+        },
+        "robots_txt": {
+         "present": true
+        },
+        "sitemap_xml": {
+         "present": false
+        }
+       }
+      }
+     },
+     "schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "input": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string",
+          "const": "http"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "POST",
+           "PUT",
+           "PATCH"
+          ]
+         },
+         "bodyType": {
+          "type": "string",
+          "enum": [
+           "json",
+           "form-data",
+           "text"
+          ]
+         },
+         "body": {
+          "type": "object",
+          "properties": {
+           "url": {
+            "type": "string",
+            "description": "https URL or bare domain to audit"
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "type",
+         "method",
+         "bodyType",
+         "body"
+        ],
+        "additionalProperties": false
+       },
+       "output": {
+        "type": "object",
+        "properties": {
+         "type": {
+          "type": "string"
+         },
+         "example": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "type"
+        ]
+       }
+      },
+      "required": [
+       "input"
+      ]
+     }
+    }
+   }
+  },
+  "/machine-buyer/": {
+   "method": "GET",
+   "free": true,
+   "accepts": null,
+   "description": "FREE: machine-buyer landing page (HTML) — price band, first-five-minutes x402 onboarding, FAQ. Machine-readable version: GET /machine-buyer/qa.json. Order intake (free): POST /api/buy-compliance {target_url} for the pilot compliance certificate, POST /api/buy-managed {service_url} for managed x402 integration.",
+   "mimeType": "text/html"
+  },
+  "/machine-buyer/qa.json": {
+   "method": "GET",
+   "free": true,
+   "accepts": null,
+   "description": "FREE: machine-readable buyer kit — SKUs, prices, rail, EIP-3009 flow, FAQ, first-five-minutes runbook as JSON.",
+   "mimeType": "application/json"
+  },
+  "/api/buy-compliance": {
+   "method": "POST",
+   "free": true,
+   "accepts": null,
+   "description": "FREE order intake for the compliance-certificate pilot (Ed25519-signed machine-readable certificate). Body {target_url: string, wallet?: string}. Returns order_id; no charge at intake.",
+   "mimeType": "application/json"
+  },
+  "/api/buy-managed": {
+   "method": "POST",
+   "free": true,
+   "accepts": null,
+   "description": "FREE order intake for managed x402 integration. Body {service_url: string, contact?: string}. Returns order_id; scoped fixed-fee quote follows. No charge at intake.",
+   "mimeType": "application/json"
+  },
+  "/api/udap-citations": {
+   "method": "GET",
+   "free": true,
+   "accepts": null,
+   "description": "FREE (no payment required): the 10 most-cited US state UDAP statutes with exact citations as JSON. General legal information, not legal advice. Plain-English page: https://raen-udap-explorer.vercel.app. Upgrade path: paid POST /api/law-lookup ($0.005, first call free via charge-and-rebate).",
+   "mimeType": "application/json"
+  }
+ }
+}

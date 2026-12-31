@@ -1,6 +1,6 @@
 # Pricing — Royal Ruby x402
 
-- Price: **$0.25 USDC per request**
+- Price: **$0.005 USDC per request** (live 402 challenge is authoritative; bulk tier $0.002/citation for 10-99, $0.001/citation for 100-500)
 - Billing: pay per request; no account or subscription
 - Network: Base mainnet (eip155:8453)
 - Paid endpoint: `POST /api/law-lookup`
