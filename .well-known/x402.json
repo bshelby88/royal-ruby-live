@@ -1,7 +1,7 @@
 {
  "version": "2.0.0",
  "service": {
-  "name": "royal-ruby-x402",
+  "name": "royal-ruby",
   "description": "Paid US consumer-rights law citation lookup API. Returns structured FCRA, FDCPA, TILA, state UDAP, reporting timeline, and statute-of-limitations research. Information only, not legal advice. MACHINE-VOLUME TIER (Nov 16, re-tiered Nov-24): add \"bulk\": 10-500 to the JSON body to request that many citations in ONE call — $0.002/citation for 10-99, $0.001/citation for 100-500 (min 10 = $0.02/call) instead of $0.005 — the 402 challenge you receive will show the volume price, and the paid response delivers a real JSON citations[] array. FREE FIRST CALL (charge-and-rebate): a wallet that has never paid this service sends x-payer-address: <your 0x address>, pays the normal $0.005 challenge, and the service immediately rebates the full charged amount back to that wallet after settlement — net cost $0. One per wallet per 30 days. PRICE (Nov-24 ladder): $0.005 per call for every wallet — the 2026-11-11 A/B price experiment ended 2026-11-24 (both former buckets now see $0.005); the challenge you receive is the exact price you pay. Step-by-step guide: https://bshelby88.github.io/raen-first-call-free/ OUTPUT QUALITY: when the LLM enhancement is unavailable, responses are delivered as a deterministic statutory baseline (response field mode=statutory-baseline) with verified core FCRA/FDCPA citations — not LLM-written summaries.",
   "contact": "jadedfocus@gmail.com",
   "operator": "Royal Agentic Enterprises",
