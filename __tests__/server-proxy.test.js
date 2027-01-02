@@ -70,6 +70,14 @@ describe('royal-ruby-live front door proxies the manifest discovery documents', 
     expect(await response.json()).toEqual({ proxied: '/.well-known/agent-card.json' });
   });
 
+  it('proxies the MCP server card and the ERC-8257 ai-tool manifest to the API host', async () => {
+    for (const path of ['/.well-known/mcp/server-card.json', '/.well-known/ai-tool/law-lookup.json']) {
+      const response = await fetch(`http://127.0.0.1:${port}${path}`);
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({ proxied: path });
+    }
+  });
+
   it('serves /sample and /sample.json with front-door discovery URLs', async () => {
     const sample = await fetch(`http://127.0.0.1:${port}/sample`);
     expect(sample.status).toBe(200);

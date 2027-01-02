@@ -27,7 +27,15 @@ const PROXY_PREFIXES = ['/api/', '/machine-buyer/'];
 // Free discovery documents advertised in .well-known/x402.json that are served by
 // the API host, not by this static site. Without the proxy they 404 on the front door
 // while the manifest says they exist (Q-20261226200051).
-const PROXY_EXACT = new Set(['/openapi.json', '/.well-known/agent-card.json']);
+// 2027-01-02: also proxy the MCP server card and the ERC-8257 ai-tool manifest (served by the
+// API host) so the front door exposes the same discovery surface as royal-ruby-x402
+// (.well-known/ai-tool/law-lookup.json is derived from the proxied OpenAPI path /api/law-lookup).
+const PROXY_EXACT = new Set([
+  '/openapi.json',
+  '/.well-known/agent-card.json',
+  '/.well-known/mcp/server-card.json',
+  '/.well-known/ai-tool/law-lookup.json',
+]);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
