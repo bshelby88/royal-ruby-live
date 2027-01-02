@@ -70,6 +70,20 @@ describe('royal-ruby-live front door proxies the manifest discovery documents', 
     expect(await response.json()).toEqual({ proxied: '/.well-known/agent-card.json' });
   });
 
+  it('serves /sample and /sample.json with front-door discovery URLs', async () => {
+    const sample = await fetch(`http://127.0.0.1:${port}/sample`);
+    expect(sample.status).toBe(200);
+    expect(sample.headers.get('content-type')).toContain('application/json');
+    const body = await sample.json();
+    expect(body.service).toBe('royal-ruby-live');
+    expect(Array.isArray(body.samples)).toBe(true);
+    expect(body.samples.length).toBeGreaterThan(0);
+    expect(body.discovery.sample).toBe('https://royal-ruby-live.fly.dev/sample');
+    const sampleJson = await fetch(`http://127.0.0.1:${port}/sample.json`);
+    expect(sampleJson.status).toBe(200);
+    expect((await sampleJson.json()).samples.length).toBe(body.samples.length);
+  });
+
   it('still serves the static manifest and landing page itself', async () => {
     const manifest = await fetch(`http://127.0.0.1:${port}/.well-known/x402.json`);
     expect(manifest.status).toBe(200);

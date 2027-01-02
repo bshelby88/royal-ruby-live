@@ -150,6 +150,10 @@ createServer(async (req, res) => {
     return;
   }
 
+  // /sample is the discovery convention for a sample of paid responses; the shipped
+  // file is sample.json so it is served with an application/json content type.
+  if (pathname === '/sample') pathname = '/sample.json';
+
   if (PROXY_PREFIXES.some((p) => pathname.startsWith(p)) || PROXY_EXACT.has(pathname)) return proxy(req, res);
 
   if (pathname === '/health' || pathname === '/healthz') {

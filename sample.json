@@ -1,0 +1,135 @@
+{
+ "service": "royal-ruby-live",
+ "api_host": "royal-ruby-x402.fly.dev",
+ "note": "Example paid responses from the Royal Ruby x402 API, mirrored on the royal-ruby-live front door. Shapes are stable; values vary. Send POST /api/law-lookup (JSON) or GET/POST the audit routes after settling the 402 challenge. Live 402 challenges are the source of truth for price.",
+ "discovery": {
+  "openapi": "https://royal-ruby-live.fly.dev/openapi.json",
+  "x402_manifest": "https://royal-ruby-live.fly.dev/.well-known/x402.json",
+  "llms_txt": "https://royal-ruby-live.fly.dev/llms.txt",
+  "pricing_md": "https://royal-ruby-live.fly.dev/pricing.md",
+  "sample": "https://royal-ruby-live.fly.dev/sample",
+  "agent_card": "https://royal-ruby-live.fly.dev/.well-known/agent-card.json",
+  "mcp_server_card": "https://royal-ruby-x402.fly.dev/.well-known/mcp/server-card.json",
+  "udap_explorer": "https://raen-udap-explorer.vercel.app"
+ },
+ "samples": [
+  {
+   "route": "/api/law-lookup",
+   "method": "POST",
+   "price_usdc": "0.005",
+   "request": {
+    "topic": "debt collection calls at work",
+    "state": "federal-only",
+    "scope": "both"
+   },
+   "response": {
+    "ok": true,
+    "result": {
+     "topic": "debt collection calls at work",
+     "jurisdiction": {
+      "state": "federal-only",
+      "scope": "both"
+     },
+     "federal_citations": [
+      {
+       "statute": "Fair Debt Collection Practices Act",
+       "citation": "15 U.S.C. § 1692c(a)(3)",
+       "section_title": "Communication with the consumer",
+       "summary": "A debt collector may not communicate with a consumer at the consumer's place of employment if the collector knows the employer prohibits such communication.",
+       "key_provisions": [
+        "No calls to a workplace the collector knows prohibits them",
+        "Applies to debt collectors covered by the FDCPA"
+       ]
+      },
+      {
+       "statute": "Fair Debt Collection Practices Act",
+       "citation": "15 U.S.C. § 1692c(b)",
+       "section_title": "Communication with third parties",
+       "summary": "A collector generally may not communicate with third parties about a consumer's debt without prior consent or a court order.",
+       "key_provisions": [
+        "Third-party communication limits"
+       ]
+      }
+     ],
+     "state_citations": [
+      {
+       "statute": "State Unfair and Deceptive Acts and Practices (UDAP) statute",
+       "citation": "State UDAP — 2-letter state code supplied via state=",
+       "summary": "State UDAP statutes generally prohibit unfair or deceptive collection conduct; pass state=XX to populate state citations.",
+       "key_provisions": [
+        "Private right of action varies by state"
+       ]
+      }
+     ],
+     "timelines": [
+      {
+       "rule": "FDCPA statute of limitations",
+       "duration": "1 year from violation",
+       "source": "15 U.S.C. § 1692k(d)"
+      }
+     ],
+     "statute_of_limitations": {
+      "applies": true,
+      "duration_years": 1,
+      "starts_running": "date of the violation",
+      "source": "15 U.S.C. § 1692k(d)"
+     },
+     "required_documentation": [
+      "Collection call log with dates/times",
+      "Written cease-communication letter copy"
+     ],
+     "related_topics": [
+      "written debt validation (15 U.S.C. § 1692g)",
+      "cease communication (15 U.S.C. § 1692c(c))"
+     ],
+     "caveats": "Statutory references are general legal information for the federal baseline.",
+     "confidence": "high",
+     "disclaimer": "Information only. Not legal advice. Verify citations independently."
+    }
+   }
+  },
+  {
+   "route": "/api/x402-audit",
+   "method": "GET",
+   "price_usdc": "0.005",
+   "request": "GET https://royal-ruby-x402.fly.dev/api/x402-audit?url=https://raen-tool-worker.fly.dev/api/ping",
+   "response": {
+    "ok": true,
+    "target": "https://raen-tool-worker.fly.dev/api/ping",
+    "checked_at": "2026-12-31T01:30:00.000Z",
+    "http_status": 402,
+    "final_url": "https://raen-tool-worker.fly.dev/api/ping",
+    "kind": "challenge",
+    "challenge_source": "payment-required header",
+    "x402_version": 2,
+    "accepts_count": 1,
+    "price_atomic": "1000",
+    "network": "eip155:8453",
+    "issues": [],
+    "summary": {
+     "errors": 0,
+     "warnings": 0,
+     "infos": 0
+    },
+    "verdict": "PASS"
+   }
+  },
+  {
+   "route": "/api/address-check",
+   "method": "GET",
+   "price_usdc": "0.001",
+   "request": "GET https://royal-ruby-x402.fly.dev/api/address-check?address=0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+   "response": {
+    "ok": true,
+    "address": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "checksummed": "0x9b8a27e03ceba490953cda8ab1291c0e13baf72f",
+    "valid": true,
+    "had_mixed_case": false,
+    "label": null,
+    "flags": [],
+    "compare": [],
+    "checked_at": "2026-12-31T01:30:00.000Z"
+   }
+  }
+ ]
+}
