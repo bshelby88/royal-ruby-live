@@ -84,6 +84,19 @@ describe('royal-ruby-live front door proxies the manifest discovery documents', 
     expect((await sampleJson.json()).samples.length).toBe(body.samples.length);
   });
 
+  it('serves the clean-URL aliases linked from the landing page', async () => {
+    for (const [alias, title] of [
+      ['/links', /Royal Ruby/i],
+      ['/checklist', /Royal Ruby/i],
+      ['/read', /Royal Ruby/i],
+      ['/nft', /Royal Ruby/i],
+    ]) {
+      const response = await fetch(`http://127.0.0.1:${port}${alias}`);
+      expect(response.status).toBe(200);
+      expect(await response.text()).toMatch(title);
+    }
+  });
+
   it('still serves the static manifest and landing page itself', async () => {
     const manifest = await fetch(`http://127.0.0.1:${port}/.well-known/x402.json`);
     expect(manifest.status).toBe(200);

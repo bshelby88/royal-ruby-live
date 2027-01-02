@@ -55,6 +55,8 @@ const MIME = {
 const ALIASES = new Map([
   ['/start', '/index.html'],
   ['/read', '/checklist.html'],
+  ['/checklist', '/checklist.html'],
+  ['/links', '/links.html'],
   ['/nft', '/nft.html'],
 ]);
 
